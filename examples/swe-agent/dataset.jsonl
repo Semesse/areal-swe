@@ -1,0 +1,12 @@
+{"instance_id": "toy-file-1", "repo": "none", "problem_statement": "Create a file named 'welcome.txt' containing the text 'Hello World'.", "test_cmd": "grep -q 'Hello World' welcome.txt"}
+{"instance_id": "toy-file-2", "repo": "none", "problem_statement": "Create a directory named 'results' and create an empty file named 'test.log' inside it.", "test_cmd": "test -f results/test.log"}
+{"instance_id": "toy-file-3", "repo": "none", "problem_statement": "Create a python script named 'calc.py' that prints the result of 25 + 25.", "test_cmd": "python3 calc.py | grep -q '50'"}
+{"instance_id": "toy-bash-1", "repo": "none", "problem_statement": "Print the current working directory path to a file named 'path.info'.", "test_cmd": "test -s path.info && grep -q '/' path.info"}
+{"instance_id": "toy-bash-2", "repo": "none", "problem_statement": "Create a file 'original.txt' with content 'A', then rename it to 'renamed.txt'.", "test_cmd": "test ! -f original.txt && grep -q 'A' renamed.txt"}
+{"instance_id": "toy-bash-3", "repo": "none", "problem_statement": "List all files in the current directory and save the output to 'files.txt'.", "test_cmd": "test -s files.txt"}
+{"instance_id": "toy-code-1", "repo": "none", "problem_statement": "Write a python script 'loop.py' that prints numbers from 0 to 4, one per line.", "test_cmd": "python3 loop.py | grep -q '4' && python3 loop.py | wc -l | grep -q '5'"}
+{"instance_id": "toy-code-2", "repo": "none", "problem_statement": "Create a file 'data.csv' with header 'name,age' and one row 'Alice,30'.", "test_cmd": "grep -q 'name,age' data.csv && grep -q 'Alice,30' data.csv"}
+{"instance_id": "toy-env-1", "repo": "none", "problem_statement": "Export an environment variable 'MY_VAR' with value '123' and print it to 'env.txt'.", "test_cmd": "grep -q '123' env.txt"}
+{"instance_id": "toy-fix-1", "repo": "none", "problem_statement": "Create a python script 'bug.py' that prints 'Success', but verify that it runs without errors.", "test_cmd": "python3 bug.py | grep -q 'Success'"}
+{"instance_id": "toy-json-1", "repo": "none", "problem_statement": "Write a json file named result.json containing the key 'content' with a poem as its content", "test_cmd": "python3 -c \"import json; json.load(open('result.json'))\""}
+{"instance_id": "toy-json-2", "repo": "none", "problem_statement": "Write a json file named result.json containing the key 'answer' with a markdown response to the question 'What are HTTP'", "test_cmd": "python3 -c \"import json; json.load(open('result.json'))\""}
