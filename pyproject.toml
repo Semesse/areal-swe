@@ -1,16 +1,20 @@
 [build-system]
-requires = ["setuptools", "build>=1.2.1"]
+requires = [ "setuptools", "build>=1.2.1"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "areal"
 description = "AReaL: A Large-Scale Asynchronous Reinforcement Learning System for Language Reasoning"
 readme = "README.md"
-license = { text = "Apache-2.0" }
+license = {text = "Apache-2.0"}
 requires-python = ">=3.10"
 dynamic = ["version"]
-authors = [{ name = "AReaL Team" }]
-maintainers = [{ name = "AReaL Team" }]
+authors = [
+    {name = "AReaL Team"},
+]
+maintainers = [
+    {name = "AReaL Team"},
+]
 keywords = [
     "distributed-systems",
     "reinforcement-learning",
@@ -125,7 +129,9 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-cuda = ["flash-attn==2.8.3"]
+cuda = [
+    "flash-attn==2.8.3",
+]
 
 dev = [
     "pytest",
@@ -142,11 +148,21 @@ dev = [
     "plotly",
 ]
 
-docs = ["sphinx", "sphinx-nefertiti", "jupyter-book"]
-swe = ["mini-swe-agent"]
+docs = [
+    "sphinx",
+    "sphinx-nefertiti",
+    "jupyter-book",
+]
 
-all = ["areal[cuda]", "areal[dev]", "areal[docs]", "areal[swe]"]
+swe = [
+    "mini-swe-agent",
+]
 
+all = [
+    "areal[cuda]",
+    "areal[dev]",
+    "areal[docs]",
+]
 
 [project.urls]
 "Homepage" = "https://github.com/inclusionAI/AReaL"
@@ -155,23 +171,18 @@ all = ["areal[cuda]", "areal[dev]", "areal[docs]", "areal[swe]"]
 "Bug Tracker" = "https://github.com/inclusionAI/AReaL/issues"
 
 [tool.setuptools.dynamic]
-version = { attr = "areal.__version__" }
+version = {attr = "areal.__version__"}
 
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["areal*"]
-exclude = [
-    "tests*",
-    "realhf*",
-    "docs*",
-    "examples*",
-    "evaluation*",
-    "benchmark*",
-]
+exclude = ["tests*", "realhf*", "docs*", "examples*", "evaluation*", "benchmark*"]
 
 [tool.uv]
 exclude-dependencies = ["flash-attn"]
-override-dependencies = ["outlines-core==0.1.26"]
+override-dependencies=[
+    "outlines-core==0.1.26",
+]
 
 [tool.uv.sources]
 latex2sympy2 = { path = "./evaluation/latex2sympy" }
@@ -208,7 +219,7 @@ select = [
     "UP", # pyupgrade
 ]
 ignore = [
-    "E501", # E501 Line too long
+    "E501",  # E501 Line too long
 ]
 
 [tool.ruff.lint.isort.sections]

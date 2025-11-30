@@ -1,9 +1,9 @@
 experiment_name: mini-swe-agent
-trial_name: minimal-v1
+trial_name: minimal-v2
 
 seed: 42
 enable_offload: false
-total_train_epochs: 3
+total_train_epochs: 1
 tokenizer_path: ${actor.path}
 
 n_trajs: 1
@@ -14,12 +14,12 @@ agent_type: swe_agent
 cluster:
   n_nodes: 1
   n_gpus_per_node: 1
-  fileroot: /tmp/areal/experiments
+  fileroot: /root/autodl-tmp/areal/experiments
   name_resolve:
     type: nfs
-    nfs_record_root: /tmp/areal/name_resolve
+    nfs_record_root: /root/autodl-tmp/areal/name_resolve
 
-allocation_mode: sglang:d1p1t1
+allocation_mode: sglang:d1p1t1+d1p1t1
 
 rollout:
   experiment_name: ${experiment_name}
@@ -40,7 +40,7 @@ gconfig:
 actor:
   experiment_name: ${experiment_name}
   trial_name: ${trial_name}
-  path: Qwen/Qwen2.5-Coder-1.5B-Instruct
+  attn_impl: eager
   init_from_scratch: false
   disable_dropout: true
   gradient_checkpointing: true #

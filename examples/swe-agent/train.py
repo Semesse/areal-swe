@@ -20,6 +20,18 @@ from areal.utils.recover import RecoverHandler
 from areal.utils.saver import Saver
 from areal.utils.stats_logger import StatsLogger
 
+@dataclass
+class SWEConfig:
+    """Config for external SWE-Agent container."""
+
+    image: str = field(
+        default="swe-agent/swe-agent:latest",
+        metadata={"help": "Docker image used for running SWE-Agent."},
+    )
+    cmd_timeout: int = field(
+        default=300,
+        metadata={"help": "Timeout (in seconds) for each SWE-Agent command."},
+    )
 
 @dataclass
 class AgentRLConfig(GRPOConfig):
@@ -47,6 +59,10 @@ class AgentRLConfig(GRPOConfig):
         metadata={
             "help": "Maximum number of tokens per trajectory. By default max_tokens_per_trajectory=32768."
         },
+    )
+    swe: SWEConfig = field(
+        default_factory=SWEConfig,
+        metadata={"help": "SWE-Agent specific configuration such as image and timeouts."},
     )
 
 
@@ -85,25 +101,24 @@ def main(args):
     # Initialize inference engine
     rollout = RemoteSGLangEngine(config.rollout)
     rollout.initialize(train_data_parallel_size=parallel_strategy.dp_size)
-
     weight_update_meta = WeightUpdateMeta.from_fsdp_xccl(allocation_mode)
 
     actor.initialize(None, ft_spec)
     actor.connect_engine(rollout, weight_update_meta)
-
     # Create rollout workflow based on agent type
-    if config.agent_type == "swe":
+    if config.agent_type in ("swe", "swe_agent"):
         from swe_agent import SWEAgentWorkflow
 
         workflow = SWEAgentWorkflow(
             gconfig=config.gconfig,
             tokenizer=tokenizer,
-            image_name="swe-agent/swe-agent:latest",
+            image_name=config.swe.image,
             dump_dir=os.path.join(
                 StatsLogger.get_log_path(config.stats_logger), "generated"
             ),
             n_trajs=config.n_trajs,
-            timeout=config.timeout,
+            timeout=config.swe.cmd_timeout,
+            max_new_tokens=config.actor.max_new_tokens,
         )
     else:
         raise ValueError(f"Unknown agent_type: {config.agent_type}.")
